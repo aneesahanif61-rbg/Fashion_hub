@@ -1,10 +1,14 @@
-
 import React from "react";
+import { Outlet } from "react-router-dom";
+import Navbar from "./Navbar"; // apna exact path check kar lein (e.g. ../Navbar/Navbar)
 
-const Layout = ({ children }) => {
+const Layout = () => {
   return (
     <div>
-      {children}
+      <Navbar />
+      <main>
+        <Outlet />
+      </main>
     </div>
   );
 };
