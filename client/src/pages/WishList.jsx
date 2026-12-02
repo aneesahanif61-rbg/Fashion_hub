@@ -3,12 +3,8 @@
 //  common admin .... admin route.jsx loader, modal  , table,.jsx, dashonord... sales chart.jsx statcard 
 //  layout..... admin layout, sidebar,tobar, pages..... product, signinpge ,users,  ervice api jxs            
 //  work to do whish list common heloo work    , signinpahe toda sa kam 
-import React from 'react'
+const Wishlist = () => {
+  return <h1 className="text-2xl font-bold text-primary">Wishlist page</h1>;
+};
 
-const WishList = () => {
-  return (
-    <div>WishList</div>
-  )
-}
-
-export default WishList
+export default Wishlist;
