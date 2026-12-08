@@ -1,57 +1,75 @@
-import { Link, NavLink } from "react-router-dom";
-import { FaShoppingCart, FaHeart } from "react-icons/fa";
-import { Show, UserButton } from "@clerk/react";
-
-const links = [
-  { name: "Home", path: "/" },
-  { name: "Products", path: "/products" },
-];
+import React from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Heart, ShoppingBag } from 'lucide-react';
+import { useAuth, useClerk, UserButton } from '@clerk/react';
 
 const Navbar = () => {
+  const { isSignedIn } = useAuth();
+  const { signOut } = useClerk();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/sign-in');
+  };
+
   return (
-    <header className="bg-primary text-white shadow-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-        <Link to="/" className="text-xl font-bold">
-          Fashion <span className="text-gold">Hub</span>
+    <header className="sticky top-0 z-50 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E7E0D5] text-[#0F172A]">
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        
+        {/* Brand Logo */}
+        <Link to="/" className="text-2xl font-extrabold tracking-tight text-[#0F172A]">
+          Fashion <span className="text-[#1E3A8A]">Hub</span>
         </Link>
 
-        <nav className="flex items-center gap-6">
-          {links.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) =>
-                isActive ? "text-gold font-semibold" : "hover:text-gold"
-              }
-            >
-              {link.name}
-            </NavLink>
-          ))}
+        {/* Center Navigation Links */}
+        <nav className="hidden md:flex items-center gap-8 text-sm font-semibold">
+          <Link to="/" className="text-[#1E3A8A] transition-colors">
+            Home
+          </Link>
+          <Link to="/products" className="text-[#475569] hover:text-[#1E3A8A] transition-colors">
+            Products
+          </Link>
         </nav>
 
-        <div className="flex items-center gap-4 text-lg">
-          <Link to="/wishlist" className="hover:text-gold">
-            <FaHeart />
-          </Link>
-          <Link to="/cart" className="hover:text-gold">
-            <FaShoppingCart />
+        {/* Right Icons & Auth Controls */}
+        <div className="flex items-center gap-4">
+          <Link
+            to="/wishlist"
+            aria-label="Wishlist"
+            className="p-2 rounded-full text-[#475569] hover:text-[#1E3A8A] hover:bg-[#E2E8F0]/60 transition-colors"
+          >
+            <Heart className="w-5 h-5" />
           </Link>
 
-          {/* Signed in: profile button with sign out */}
-          <Show when="signed-in">
-            <UserButton />
-          </Show>
+          <Link
+            to="/cart"
+            aria-label="Cart"
+            className="p-2 rounded-full text-[#475569] hover:text-[#1E3A8A] hover:bg-[#E2E8F0]/60 transition-colors"
+          >
+            <ShoppingBag className="w-5 h-5" />
+          </Link>
 
-          {/* Signed out: sign in link */}
-          <Show when="signed-out">
+          {!isSignedIn ? (
             <Link
               to="/sign-in"
-              className="rounded bg-gold px-4 py-1 text-sm font-semibold text-primary-dark"
+              className="px-4 py-1.5 rounded-md bg-[#1E3A8A] hover:bg-[#172554] text-white text-sm font-semibold transition-colors shadow-sm"
             >
               Sign In
             </Link>
-          </Show>
+          ) : (
+            <div className="flex items-center gap-3">
+              {UserButton && <UserButton />}
+              <button
+                onClick={handleSignOut}
+                className="px-3.5 py-1.5 rounded-md border border-[#1E3A8A] text-[#1E3A8A] hover:bg-[#1E3A8A] hover:text-white text-sm font-semibold transition-colors cursor-pointer"
+              >
+                Sign Out
+              </button>
+            </div>
+          )}
         </div>
+
       </div>
     </header>
   );

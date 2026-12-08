@@ -1,13 +1,13 @@
 import { Routes, Route } from "react-router-dom";
-import Layout from "./components/Layout/Layout";
+import Layout from "./components/layout/Layout";
 import ProtectedRoute from "./components/common/ProtectedRoute";
 import Home from "./pages/Home";
 import Products from "./pages/Products";
 import Cart from "./pages/Cart";
-import Wishlist from "./pages/WishList";
+import Wishlist from "./pages/Wishlist";
 import Profile from "./pages/Profile";
-import SignInPage from "./pages/SigninPage";
-import SignUpPage from "./pages/SignupPage";
+import SignInPage from "./pages/SignInPage";
+import SignUpPage from "./pages/SignUpPage";
 import NotFound from "./pages/NotFound";
 
 const App = () => {
