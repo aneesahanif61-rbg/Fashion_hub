@@ -18,8 +18,20 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         
         {/* Brand Logo */}
-        <Link to="/" className="text-2xl font-extrabold tracking-tight text-[#0F172A]">
-          Fashion <span className="text-[#1E3A8A]">Hub</span>
+        <Link to="/" className="flex items-center gap-2 group">
+          <img 
+            src="/logo.png" 
+            alt="Fashion Hub Logo" 
+            className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-102"
+            onError={(e) => {
+              // Fallback agar image missing ho
+              e.target.style.display = 'none';
+            }}
+          />
+          {/* Fallback Text (visible only if logo fails to load or text backup is preferred) */}
+          <span className="text-2xl font-extrabold tracking-tight text-[#0F172A] hidden sm:inline-block md:hidden lg:hidden">
+            Fashion <span className="text-[#1E3A8A]">Hub</span>
+          </span>
         </Link>
 
         {/* Center Navigation Links */}

@@ -18,11 +18,11 @@ export default function Home() {
       try {
         setLoading(true);
         setError("");
-        // Apne backend endpoint ke mutabiq URL adjust karein
         const res = await axios.get("http://localhost:5000/api/products");
         const list = Array.isArray(res.data) ? res.data : res.data.products || [];
         setProducts(list);
       } catch (err) {
+        console.error("Home products error:", err?.message, err?.response?.status, err);
         setError("Products load karne mein masla aaya.");
       } finally {
         setLoading(false);
@@ -36,8 +36,6 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
-      {/* Aapka existing Hero section yahan rahega */}
-
       {/* 1. CATEGORIES SECTION */}
       <section className="max-w-6xl mx-auto px-4 py-12">
         <div className="flex items-end justify-between mb-6">
@@ -76,7 +74,6 @@ export default function Home() {
         </div>
 
         {loading ? (
-          /* Loading Skeleton */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {Array.from({ length: 4 }).map((_, idx) => (
               <div
@@ -101,7 +98,7 @@ export default function Home() {
                 className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900 shadow-sm"
               >
                 <img
-                  src={item.image || item.images?.[0]}
+                  src={item.images?.[0]?.url || item.image || item.images?.[0]}
                   alt={item.name || item.title}
                   className="h-56 w-full object-cover"
                 />
