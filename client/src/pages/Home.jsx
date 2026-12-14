@@ -1,14 +1,9 @@
+
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-const CATEGORIES = [
-  { id: "outerwear", name: "Outerwear", subtitle: "Structured coats & layers" },
-  { id: "eastern", name: "Eastern Edit", subtitle: "Embroidered & festive wear" },
-  { id: "essentials", name: "Daily Essentials", subtitle: "Soft basics & tees" },
-  { id: "accessories", name: "Accessories", subtitle: "Bags, scarves & accents" },
-];
-
 export default function Home() {
+  const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -18,12 +13,26 @@ export default function Home() {
       try {
         setLoading(true);
         setError("");
-        const res = await axios.get("http://localhost:5000/api/products");
-        const list = Array.isArray(res.data) ? res.data : res.data.products || [];
-        setProducts(list);
+
+        const [catRes, prodRes] = await Promise.all([
+          axios.get("http://localhost:5000/api/categories"),
+          axios.get("http://localhost:5000/api/products"),
+        ]);
+
+        const catList = Array.isArray(catRes.data)
+          ? catRes.data
+          : catRes.data.categories || [];
+
+        const prodList = Array.isArray(prodRes.data)
+          ? prodRes.data
+          : prodRes.data.products || [];
+
+        setCategories(catList);
+        setProducts(prodList);
+
       } catch (err) {
-        console.error("Home products error:", err?.message, err?.response?.status, err);
-        setError("Products load karne mein masla aaya.");
+        console.error("Home data error:", err);
+        setError("Data load karne mein masla aaya.");
       } finally {
         setLoading(false);
       }
@@ -35,86 +44,160 @@ export default function Home() {
   const featuredProducts = products.slice(0, 4);
 
   return (
-    <main className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
-      {/* 1. CATEGORIES SECTION */}
-      <section className="max-w-6xl mx-auto px-4 py-12">
-        <div className="flex items-end justify-between mb-6">
-          <div>
-            <p className="text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400">
-              Browse By Department
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold mt-1">Shop by Category</h2>
-          </div>
-        </div>
+    <main className="min-h-screen bg-[#FCFAF6] text-[#382D25]">
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {CATEGORIES.map((cat) => (
-            <div
-              key={cat.id}
-              className="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:border-slate-400 dark:hover:border-slate-600 transition"
-            >
-              <h3 className="font-semibold text-lg">{cat.name}</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                {cat.subtitle}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* CATEGORY SECTION */}
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12">
 
-      {/* 2. FEATURED PRODUCTS + LOADING STATE */}
-      <section className="max-w-6xl mx-auto px-4 pb-16">
-        <div className="flex items-end justify-between mb-6">
-          <div>
-            <p className="text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400">
-              Handpicked For You
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold mt-1">Featured Collection</h2>
-          </div>
+        <div className="mb-10 text-center">
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[4px] text-[#A67C52]">
+            Discover Our Heritage
+          </p>
+
+          <h2 className="font-serif text-3xl font-medium tracking-wide text-[#49372B] md:text-4xl">
+            Explore Our Collections
+          </h2>
+
+          <div className="mx-auto mt-4 h-[1px] w-16 bg-[#B99A75]" />
+
+          <p className="mt-4 text-sm tracking-wide text-[#8B7969]">
+            Beautiful traditions, timeless elegance.
+          </p>
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {Array.from({ length: 4 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 animate-pulse"
-              >
-                <div className="h-52 rounded-xl bg-slate-200 dark:bg-slate-800 mb-4" />
-                <div className="h-4 w-2/3 rounded bg-slate-200 dark:bg-slate-800 mb-2" />
-                <div className="h-4 w-1/3 rounded bg-slate-200 dark:bg-slate-800" />
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {[1, 2, 3, 4].map((item) => (
+              <div key={item} className="animate-pulse">
+                <div className="h-64 bg-[#EEE6DA]" />
+                <div className="mt-4 h-4 w-2/3 bg-[#EEE6DA]" />
+                <div className="mt-2 h-3 w-1/2 bg-[#EEE6DA]" />
               </div>
             ))}
           </div>
-        ) : error ? (
-          <div className="rounded-xl border border-red-300 bg-red-50 dark:bg-red-950/40 p-4 text-red-700 dark:text-red-300">
-            {error}
-          </div>
+        ) : categories.length === 0 ? (
+          <p className="py-10 text-center text-[#8B7969]">
+            No categories available.
+          </p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredProducts.map((item) => (
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+            {categories.map((cat) => (
               <div
-                key={item._id || item.id}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900 shadow-sm"
+                key={cat._id || cat.id}
+                className="group overflow-hidden border border-[#E9DFD2] bg-white transition-all duration-500 hover:-translate-y-1 hover:border-[#B99A75] hover:shadow-xl"
               >
-                <img
-                  src={item.images?.[0]?.url || item.image || item.images?.[0]}
-                  alt={item.name || item.title}
-                  className="h-56 w-full object-cover"
-                />
-                <div className="p-4">
-                  <h3 className="font-semibold truncate">
-                    {item.name || item.title}
+
+                {/* FULL CATEGORY IMAGE */}
+                {cat.image?.url && (
+                  <div className="flex h-64 items-center justify-center overflow-hidden bg-[#F6F1E9] p-3">
+                    <img
+                      src={cat.image.url}
+                      alt={cat.name}
+                      loading="lazy"
+                      className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                )}
+
+                {/* CATEGORY DETAILS */}
+                <div className="px-5 py-5 text-center">
+
+                  <h3 className="font-serif text-xl font-medium text-[#49372B] transition-colors duration-300 group-hover:text-[#A67C52]">
+                    {cat.name}
                   </h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
-                    Rs. {item.price}
+
+                  <p className="mt-2 text-xs leading-5 tracking-wide text-[#8B7969]">
+                    {cat.description}
                   </p>
+
+                  <div className="mx-auto mt-4 h-[1px] w-8 bg-[#B99A75] transition-all duration-300 group-hover:w-16" />
+
                 </div>
               </div>
             ))}
+
           </div>
         )}
       </section>
+
+      {/* FEATURED PRODUCTS */}
+      <section className="border-t border-[#E9DFD2] bg-[#F7F2EB]">
+
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12">
+
+          <div className="mb-10 text-center">
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[4px] text-[#A67C52]">
+              Handpicked For You
+            </p>
+
+            <h2 className="font-serif text-3xl font-medium text-[#49372B] md:text-4xl">
+              Featured Collection
+            </h2>
+
+            <div className="mx-auto mt-4 h-[1px] w-16 bg-[#B99A75]" />
+          </div>
+
+          {loading ? (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {[1, 2, 3, 4].map((item) => (
+                <div key={item} className="animate-pulse">
+                  <div className="h-64 bg-[#E9DFD2]" />
+                  <div className="mt-4 h-4 w-2/3 bg-[#E9DFD2]" />
+                  <div className="mt-2 h-4 w-1/3 bg-[#E9DFD2]" />
+                </div>
+              ))}
+            </div>
+          ) : error ? (
+            <div className="border border-red-200 bg-red-50 p-5 text-center text-red-700">
+              {error}
+            </div>
+          ) : featuredProducts.length === 0 ? (
+            <p className="py-10 text-center text-[#8B7969]">
+              No featured products available.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+
+              {featuredProducts.map((item) => (
+                <div
+                  key={item._id || item.id}
+                  className="group overflow-hidden border border-[#E9DFD2] bg-white transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"
+                >
+
+                  <div className="flex h-64 items-center justify-center overflow-hidden bg-[#F6F1E9] p-3">
+                    <img
+                      src={
+                        item.images?.[0]?.url ||
+                        item.image ||
+                        item.images?.[0]
+                      }
+                      alt={item.name || item.title}
+                      loading="lazy"
+                      className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div className="p-5 text-center">
+
+                    <h3 className="truncate font-serif text-lg font-medium text-[#49372B]">
+                      {item.name || item.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm font-semibold tracking-wide text-[#A67C52]">
+                      Rs. {item.price}
+                    </p>
+
+                  </div>
+                </div>
+              ))}
+
+            </div>
+          )}
+
+        </div>
+      </section>
+
     </main>
   );
 }
