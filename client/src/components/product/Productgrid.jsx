@@ -1,4 +1,4 @@
-import ProductCard from "./Productcart";
+import ProductCard from "./Productcard";
 
 const ProductGrid = ({ products }) => {
   if (products.length === 0) {

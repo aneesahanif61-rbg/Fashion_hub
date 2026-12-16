@@ -9,6 +9,7 @@ import Profile from "./pages/Profile";
 import SignInPage from "./pages/SignInPage";
 import SignUpPage from "./pages/SignUpPage";
 import NotFound from "./pages/NotFound";
+import ProductDetails from "./pages/ProductDetails";
 
 const App = () => {
   return (
@@ -17,7 +18,8 @@ const App = () => {
         {/* Public pages */}
         <Route index element={<Home />} />
         <Route path="products" element={<Products />} />
-
+        <Route path="products/:id" element={<ProductDetails />} />
+        
         {/* Clerk pages. The /* is needed for Clerk's extra steps */}
         <Route path="sign-in/*" element={<SignInPage />} />
         <Route path="sign-up/*" element={<SignUpPage />} />
