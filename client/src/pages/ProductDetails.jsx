@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
+import { useAuth } from "@clerk/react";
 import api from "../services/api";
+import { useCart } from "../context/CartContext";
 import Loader from "../components/common/Loader";
 import StarRating from "../components/review/StarRating";
 import ReviewList from "../components/review/ReviewList";
@@ -10,6 +12,9 @@ import { formatPrice } from "../utils/formatPrice";
 
 const ProductDetails = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { isSignedIn } = useAuth();
+  const { addToCart } = useCart();
 
   const [product, setProduct] = useState(null);
   const [reviews, setReviews] = useState([]);
@@ -57,12 +62,15 @@ const ProductDetails = () => {
     loadProduct();
   };
 
-  const handleAddToCart = () => {
+    const handleAddToCart = async () => {
+    if (!isSignedIn) {
+      toast.error("Please sign in to add items to your cart");
+      return navigate("/sign-in");
+    }
     if (product.sizes.length > 0 && !size) return toast.error("Please select a size");
     if (product.colors.length > 0 && !color) return toast.error("Please select a color");
 
-    // The real cart comes in the next class
-    toast.success(`${quantity} x ${product.name} selected. Cart connects next class.`);
+    await addToCart({ productId: product._id, size, color, quantity });
   };
 
   if (loading) return <Loader />;

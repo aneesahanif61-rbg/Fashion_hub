@@ -1,26 +1,47 @@
-import { useEffect, useRef } from "react";
-import { useAuth } from "@clerk/react";
-import useApi from "../../hooks/useApi";
+import { Link } from "react-router-dom";
+import { formatPrice } from "../../utils/formatPrice";
+import { FREE_SHIPPING_ABOVE } from "../../utils/constants";
 
-// Saves the signed in user in MongoDB (runs once after login). Shows nothing.
-const UserSync = () => {
-  const { isSignedIn } = useAuth();
-  const authApi = useApi();
-  const synced = useRef(false);
+const CartSummary = ({ itemsPrice, shippingPrice, totalPrice }) => {
+  const remaining = FREE_SHIPPING_ABOVE - itemsPrice;
 
-  useEffect(() => {
-    if (!isSignedIn) {
-      synced.current = false;
-      return;
-    }
-    if (synced.current) return;
+  return (
+    <div className="h-fit rounded-lg bg-white p-5 shadow">
+      <h2 className="text-lg font-bold text-primary">Order Summary</h2>
 
-    synced.current = true;
-    authApi.get("/users/me").catch((error) => console.log("User sync failed:", error.message));
-  }, [isSignedIn, authApi]);
+      <div className="mt-4 space-y-2 text-sm">
+        <div className="flex justify-between">
+          <span>Items</span>
+          <span>{formatPrice(itemsPrice)}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Shipping</span>
+          <span>{shippingPrice === 0 ? "Free" : formatPrice(shippingPrice)}</span>
+        </div>
+        <div className="flex justify-between border-t pt-2 text-base font-bold">
+          <span>Total</span>
+          <span className="text-primary">{formatPrice(totalPrice)}</span>
+        </div>
+      </div>
 
-  return null;
+      {remaining > 0 && (
+        <p className="mt-3 rounded bg-gold/20 p-2 text-xs">
+          Add {formatPrice(remaining)} more for free shipping.
+        </p>
+      )}
+
+      <Link
+        to="/checkout"
+        className="mt-4 block rounded bg-primary py-3 text-center font-semibold text-white hover:bg-primary-dark"
+      >
+        Proceed to Checkout
+      </Link>
+
+      <Link to="/products" className="mt-3 block text-center text-sm text-gold hover:underline">
+        Continue shopping
+      </Link>
+    </div>
+  );
 };
 
-export default UserSync;
-//ye kam UserSync//
+export default CartSummary;

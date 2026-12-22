@@ -32,44 +32,39 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="space-y-20 pb-12">
-      {/* 1. Centered Clean Editorial Banner (No Side Box) */}
-      <section className="relative overflow-hidden rounded-3xl border border-[#1E3A8A]/10 bg-[#FAF7F2] px-6 py-16 text-center shadow-sm sm:px-10 lg:py-20">
-        <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#1E3A8A]/5 blur-3xl" />
-
-        <div className="relative mx-auto max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#1E3A8A]/15 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#1E3A8A] shadow-xs">
-            <Sparkles className="h-3.5 w-3.5 text-amber-600" />
+    <div className="space-y-12 pb-10">
+      {/* 1. Full-Width Hero with Slightly Increased Height (No Images) */}
+      <section className="w-full rounded-2xl border border-amber-500/20 bg-gradient-to-r from-[#0F172A] via-[#172554] to-[#1E293B] px-6 py-11 text-center text-white shadow-sm sm:px-10 sm:py-14">
+        <div className="mx-auto max-w-2xl space-y-4">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
             <span>Balochi Heritage & Everyday Style</span>
           </div>
 
-          <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             Balochi Craft &{" "}
-            <span className="bg-gradient-to-r from-[#1E3A8A] to-blue-700 bg-clip-text text-transparent">
-              Casual Mix
-            </span>{" "}
-            Collection
+            <span className="text-amber-300">Casual Mix</span> Collection
           </h1>
 
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Handcrafted Balochi embroidered outfits, shawls, and everyday casual wear—curated for men and women with timeless style and daily comfort.
+          <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
+            Handcrafted Balochi embroidered outfits, shawls, and everyday casual wear curated for men and women with timeless style and daily comfort.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
               to="/products?gender=Women"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#1E3A8A] px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#1E3A8A]/20 transition-all hover:-translate-y-0.5 hover:bg-blue-950"
+              className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-6 py-2.5 text-xs font-semibold text-slate-950 transition hover:bg-amber-300 sm:text-sm"
             >
               <span>Explore Women</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-4 w-4" />
             </Link>
 
             <Link
               to="/products?gender=Men"
-              className="group inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 transition-all hover:-translate-y-0.5 hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-6 py-2.5 text-xs font-semibold text-white transition hover:border-amber-300 hover:text-amber-300 sm:text-sm"
             >
               <span>Explore Men</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -80,13 +75,13 @@ const Home = () => {
       ) : (
         <>
           {/* 2. Curated Categories */}
-          <section className="space-y-6">
+          <section className="space-y-5">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">
                   Collections
                 </p>
-                <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                <h2 className="mt-0.5 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
                   Shop by Category
                 </h2>
               </div>
@@ -100,11 +95,11 @@ const Home = () => {
             </div>
 
             {categories.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-[#FAF7F2] py-12 text-center text-sm text-slate-500">
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-[#FAF7F2] py-10 text-center text-sm text-slate-500">
                 No categories available yet.
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
                 {categories.map((category) => (
                   <Link
                     key={category._id}
@@ -127,7 +122,7 @@ const Home = () => {
 
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-white">
                       <div>
-                        <p className="text-[11px] uppercase tracking-widest text-amber-300/90">
+                        <p className="text-[10px] uppercase tracking-widest text-amber-300/90">
                           Collection
                         </p>
                         <h3 className="text-base font-bold capitalize sm:text-lg">
@@ -145,19 +140,19 @@ const Home = () => {
           </section>
 
           {/* 3. Featured Products */}
-          <section className="space-y-6">
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
+          <section className="space-y-5">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">
                   Handpicked For You
                 </p>
-                <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                <h2 className="mt-0.5 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
                   Featured Products
                 </h2>
               </div>
               <Link
                 to="/products"
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-slate-800 transition hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-800 transition hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
               >
                 <span>View All</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -168,8 +163,8 @@ const Home = () => {
           </section>
 
           {/* 4. Why Choose Us */}
-          <section className="rounded-3xl border border-slate-200/80 bg-[#FAF7F2] p-6 sm:p-8">
-            <div className="grid gap-6 md:grid-cols-3 md:divide-x md:divide-slate-200">
+          <section className="rounded-2xl border border-slate-200/80 bg-[#FAF7F2] p-5 sm:p-6">
+            <div className="grid gap-5 md:grid-cols-3 md:divide-x md:divide-slate-200">
               {[
                 {
                   icon: ShieldCheck,
@@ -191,14 +186,14 @@ const Home = () => {
                 return (
                   <div
                     key={item.title}
-                    className={`flex items-start gap-4 ${idx > 0 ? "md:pl-6" : ""}`}
+                    className={`flex items-start gap-3.5 ${idx > 0 ? "md:pl-5" : ""}`}
                   >
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1E3A8A] text-white shadow-xs">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E3A8A] text-white shadow-xs">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-slate-900">{item.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                      <h3 className="text-sm font-bold text-slate-900">{item.title}</h3>
+                      <p className="mt-0.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
                         {item.text}
                       </p>
                     </div>
