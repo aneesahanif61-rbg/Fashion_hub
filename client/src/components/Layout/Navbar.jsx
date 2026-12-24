@@ -2,6 +2,7 @@ import { Link, NavLink } from "react-router-dom";
 import { FaShoppingCart, FaHeart } from "react-icons/fa";
 import { Show, UserButton } from "@clerk/react";
 import { useCart } from "../../context/CartContext";
+import { useWishlist } from "../../context/WishlistContext";
 
 const links = [
   { name: "Home", path: "/" },
@@ -10,6 +11,7 @@ const links = [
 
 const Navbar = () => {
   const { cartCount } = useCart();
+  const { wishlistCount } = useWishlist();
 
   return (
     <header className="bg-primary text-white shadow-md">
@@ -33,8 +35,13 @@ const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-4 text-lg">
-          <Link to="/wishlist" className="hover:text-gold">
-            <FaHeart />
+          <Link to="/wishlist" className="relative hover:text-gold">
+          <FaHeart />
+          {wishlistCount > 0 && (
+          <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-primary-dark">
+          {wishlistCount}
+           </span>
+         )}
           </Link>
 
           <Link to="/cart" className="relative hover:text-gold">

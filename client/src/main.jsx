@@ -4,6 +4,7 @@ import { BrowserRouter, useNavigate } from "react-router-dom";
 import { ClerkProvider } from "@clerk/react";
 import App from "./App.jsx";
 import { CartProvider } from "./context/CartContext.jsx";
+import { WishlistProvider } from "./context/WishlistContext.jsx";
 import "./index.css";
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
@@ -26,7 +27,9 @@ const ClerkWithRouter = () => {
       afterSignOutUrl="/"
     >
       <CartProvider>
-        <App />
+         <WishlistProvider>
+          <App />
+        </WishlistProvider>
       </CartProvider>
     </ClerkProvider>
   );

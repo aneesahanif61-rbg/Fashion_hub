@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { FaStar } from "react-icons/fa";
 import { formatPrice } from "../../utils/formatPrice";
+import WishlistButton from "./WishlistButton";
 
 const ProductCard = ({ product }) => {
   const hasDiscount =
@@ -29,8 +30,10 @@ const ProductCard = ({ product }) => {
           </span>
         )}
 
+         <WishlistButton productId={product._id} className="absolute right-2 top-2" />
+
         {product.stock === 0 && (
-          <span className="absolute right-2 top-2 rounded bg-gray-800 px-2 py-1 text-xs font-bold text-white">
+          <span className="absolute bottom-2 left-2 rounded bg-gray-800 px-2 py-1 text-xs font-bold text-white">
             Out of stock
           </span>
         )}
