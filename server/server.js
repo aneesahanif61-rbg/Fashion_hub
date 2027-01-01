@@ -6,12 +6,15 @@ import connectDB from "./config/db.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 import webhookRoutes from "./Routes/Webhookrouter.js";
-import userRoutes from "./Routes/Userrouter.js";
-import categoryRoutes from "./Routes/Categoryrouter.js";
-import productRoutes from "./Routes/Productrouter.js";
-import cartRoutes from "./Routes/Cartrouter.js";
-import wishlistRoutes from "./Routes/Wishlistrouter.js";
-import reviewRoutes from "./Routes/Reviewrouter.js";
+import userRoutes from "./Routes/Userroutes.js";
+import categoryRoutes from "./Routes/categoryroutes.js";
+import productRoutes from "./Routes/Productroutes.js";
+import cartRoutes from "./Routes/Cartroutes.js";
+import wishlistRoutes from "./Routes/Wishlistroutes.js";
+import reviewRoutes from "./Routes/Reviewroutes.js";
+import orderRoutes from "./Routes/Orderroutes.js";
+import paymentRoutes from "./Routes/Paymentroutes.js";
+import adminRoutes from "./Routes/Adminroutes.js";
 
 // Load .env values and connect to the database
 connectDB();
@@ -39,6 +42,9 @@ app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/reviews", reviewRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/payments", paymentRoutes);
+app.use("/api/admin", adminRoutes);
 // Routes will be added here
 
 // Error middlewares must always be LAST

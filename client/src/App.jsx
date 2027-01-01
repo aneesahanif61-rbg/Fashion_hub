@@ -6,8 +6,12 @@ import Products from "./pages/Products";
 import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
 import Profile from "./pages/Profile";
-import SignInPage from "./pages/SignInPage";
-import SignUpPage from "./pages/SignUpPage";
+import Checkout from "./pages/Chekout";
+import OrderSuccess from "./pages/OrderSuccess";
+import MyOrders from "./pages/MyOrder";
+import OrderDetails from "./pages/Orderdetails";
+import SignInPage from "./pages/SigninPage";
+import SignUpPage from "./pages/SignupPage";
 import NotFound from "./pages/NotFound";
 import ProductDetails from "./pages/ProductDetails";
 
@@ -29,6 +33,10 @@ const App = () => {
           <Route path="cart" element={<Cart />} />
           <Route path="wishlist" element={<Wishlist />} />
           <Route path="profile" element={<Profile />} />
+          <Route path="checkout" element={<Checkout />} />
+          <Route path="order-success/:id" element={<OrderSuccess />} />
+          <Route path="my-orders" element={<MyOrders />} />
+<Route path="orders/:id" element={<OrderDetails />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

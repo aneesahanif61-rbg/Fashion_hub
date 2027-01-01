@@ -26,6 +26,7 @@ const orderSchema = new mongoose.Schema(
     shippingPrice: { type: Number, required: true },
     totalPrice: { type: Number, required: true },
     isPaid: { type: Boolean, default: false },
+    transactionId: { type: String, default: "" },
     paidAt: Date,
     orderStatus: {
       type: String,
@@ -36,4 +37,4 @@ const orderSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-export default mongoose.model("Order", orderSchema);
+export default mongoose.models.Order || mongoose.model("Order", orderSchema);

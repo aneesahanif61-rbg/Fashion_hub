@@ -1,4 +1,3 @@
-
 import express from "express";
 import {
   getProducts,
@@ -6,7 +5,7 @@ import {
   createProduct,
   updateProduct,
   deleteProduct,
-} from "../controllers/productController.js";
+} from "../controllers/productcontroller.js";
 
 import { upload } from "../middleware/uploadMiddleware.js";
 

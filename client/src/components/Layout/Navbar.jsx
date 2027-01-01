@@ -53,7 +53,10 @@ const Navbar = () => {
             )}
           </Link>
 
-          <Show when="signed-in">
+                    <Show when="signed-in">
+            <Link to="/my-orders" className="text-sm hover:text-gold">
+              My Orders
+            </Link>
             <UserButton />
           </Show>
 

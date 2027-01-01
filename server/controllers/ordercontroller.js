@@ -96,3 +96,35 @@ export const getOrderById = async (req, res) => {
 
   res.json({ success: true, order });
 };
+
+// PUT /api/orders/:id/cancel  (customer can cancel only a Pending order)
+export const cancelOrder = async (req, res) => {
+  const order = await Order.findById(req.params.id);
+
+  if (!order) {
+    res.status(404);
+    throw new Error("Order not found");
+  }
+  if (order.user !== req.userId) {
+    res.status(403);
+    throw new Error("This is not your order");
+  }
+  if (order.orderStatus !== "Pending") {
+    res.status(400);
+    throw new Error("Only a pending order can be cancelled");
+  }
+    if (order.isPaid) {
+    res.status(400);
+    throw new Error("A paid order cannot be cancelled online. Please contact support");
+  }
+
+  // put the stock back
+  for (const item of order.items) {
+    await Product.findByIdAndUpdate(item.product, { $inc: { stock: item.quantity } });
+  }
+
+  order.orderStatus = "Cancelled";
+  await order.save();
+
+  res.json({ success: true, order });
+};
